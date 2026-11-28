@@ -2,6 +2,10 @@
   <div class="page download-page" @swipe="toHomePage">
     <scroll class="column box" scroll-y="true" bounces="true">
       <div class="sec first">
+        <text class="tip">为保障原作者权益，初次打开请阅读原版关于界面。</text>
+      </div>
+
+      <div class="sec">
         <text class="sec-title">三改作者</text>
         <div class="card">
           <div class="row-line">
@@ -104,6 +108,17 @@
   text-align: center;
 }
 
+/* 首行提示：为保障原作者权益，首次进入固定看这一页 */
+.tip {
+  width: 312px;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 22px;
+  line-height: 32px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
 .card {
   width: 310px;
   padding: 16px;
@@ -176,10 +191,11 @@
 
 .back {
   position: absolute;
-  left: 6px;
-  top: 6px;
-  width: 72px;
-  height: 72px;
+  /* 跑道屏圆角会吃掉左上角，这里按 index 页的安全区往内收 */
+  left: 36px;
+  top: 30px;
+  width: 68px;
+  height: 68px;
 }
 
 .description {

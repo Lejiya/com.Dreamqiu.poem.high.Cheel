@@ -35,6 +35,9 @@
       "pages/about": {
         "component": "about"
       },
+      "pages/aboutnew": {
+        "component": "aboutnew"
+      },
       "pages/more": {
         "component": "more"
       },

@@ -5,20 +5,9 @@
     <text class="title">更多</text>
 
     <div class="menu">
-      <div class="but" @click="toQuiz">
-        <text class="but-text">抽 测</text>
-        <text class="but-sub">随机抽一句，填另一句</text>
-      </div>
-
-      <div class="but" @click="toConfig">
-        <text class="but-text">背诵范围</text>
-        <text class="but-sub">选择要背的篇目</text>
-      </div>
-
-      <div class="but" @click="more">
-        <text class="but-text">更多信息</text>
-        <text class="but-sub">说明与致谢</text>
-      </div>
+      <image class="card" src="/common/icon/card-quiz.png" @click="toQuiz"></image>
+      <image class="card" src="/common/icon/card-config.png" @click="toConfig"></image>
+      <image class="card" src="/common/icon/card-about.png" @click="toAbout"></image>
     </div>
 
     <text class="ver">高中古诗词 V3.0.0</text>
@@ -71,28 +60,11 @@
   align-items: center;
 }
 
-.but {
-  margin-top: 10px;
+/* 卡片图 192x92 像素，按设计稿 336 宽换算过来就是 304x146，正好 1:1 不糊 */
+.card {
+  margin-top: 16px;
   width: 304px;
-  height: 104px;
-  border-radius: 52px;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  background-color: rgba(255, 255, 255, 0.18);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.but-text {
-  font-size: 42px;
-  color: #ffffff;
-}
-
-.but-sub {
-  margin-top: 2px;
-  font-size: 24px;
-  color: rgba(255, 255, 255, 0.5);
+  height: 146px;
 }
 
 .ver {
@@ -142,8 +114,9 @@ export default {
     router.push({ uri: "/pages/config" })
   },
 
-  more() {
-    router.push({ uri: "/pages/more" })
+  /** 「关于」卡片 → 新的关于页（原信息页从新页里的「原版信息」进） */
+  toAbout() {
+    router.push({ uri: "/pages/aboutnew" })
   },
 }
 </script>

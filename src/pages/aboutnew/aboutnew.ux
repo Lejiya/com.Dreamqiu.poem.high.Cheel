@@ -1,0 +1,122 @@
+<template>
+  <div class="page" @swipe="onSwipe">
+    <scroll class="column box" scroll-y="true" bounces="true">
+      <div class="sec">
+        <image class="badge" src="/common/icon/group33.png"></image>
+      </div>
+
+      <div class="sec">
+        <text class="dev">开发者</text>
+      </div>
+
+      <div class="sec">
+        <text class="name">并不是很快乐的车车</text>
+      </div>
+      <div class="sec">
+        <text class="name">JIFENG</text>
+      </div>
+      <div class="sec">
+        <text class="name">Dreamqiu</text>
+      </div>
+
+      <div class="sec last">
+        <image class="old" src="/common/icon/card-old.png" @click="toOld"></image>
+      </div>
+    </scroll>
+
+    <image class="back" src="/common/icon/backpill.png" @click="back"></image>
+  </div>
+</template>
+
+<style>
+.page {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 336px;
+  height: 100%;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 「原版信息」放得偏下，整页可以往下滑一点 */
+.box {
+  width: 336px;
+  flex: 1;
+}
+
+/* scroll 默认是横向排的，必须显式竖排，否则子元素全被挤到右边 */
+.column {
+  flex-direction: column;
+}
+
+.sec {
+  width: 336px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 顶部返回：放大，居中放，避开跑道屏圆角 */
+.back {
+  position: absolute;
+  left: 102px;
+  top: 12px;
+  width: 133px;
+  height: 95px;
+}
+
+/* 「开发者」上面这张整个是图片，直接放，不重绘 */
+.badge {
+  margin-top: 122px;
+  width: 304px;
+  height: 304px;
+}
+
+.dev {
+  margin-top: 28px;
+  font-size: 42px;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.name {
+  margin-top: 12px;
+  font-size: 34px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 「原版信息」按钮也是图片，点它进老的信息页 */
+.old {
+  margin-top: 84px;
+  width: 304px;
+  height: 147px;
+}
+
+.last {
+  margin-bottom: 24px;
+}
+</style>
+
+<script>
+import router from "@system.router"
+
+export default {
+  onSwipe(eve) {
+    if (!eve) return
+    if (eve.direction === "right" || eve.direction === "left") this.back()
+  },
+
+  back() {
+    router.back()
+  },
+
+  /** 打开原先那版信息页（pages/more，内容未改动） */
+  toOld() {
+    router.push({ uri: "/pages/more" })
+  },
+}
+</script>

@@ -20,6 +20,10 @@
 
 <script>
 import router from "@system.router";
+import storage from "@system.storage";
+
+/** 初次打开标记：没这个键就说明是装好后第一次进应用 */
+const INTRO_KEY = "app.introSeen";
 
 export default {
 	// 页面级组件的数据模型，影响传入数据的覆盖机制：private内定义的属性不允许被覆盖
@@ -48,6 +52,25 @@ export default {
 	},
 	onDestroy() {
 		clearInterval(this.timer);
+	},
+	/** 首次打开强制进「原版信息」页；标记写在 storage 里，只跳一次 */
+	onShow() {
+		if (this.introChecked) return;
+		this.introChecked = true;
+		storage.get({
+			key: INTRO_KEY,
+			success: (value) => {
+				if (value) return;
+				storage.set({
+					key: INTRO_KEY,
+					value: "1",
+					success: () => console.log("[APP] first launch"),
+					fail: (e, code) => console.log("[APP] intro flag fail " + code),
+				});
+				router.push({ uri: "/pages/more" });
+			},
+			fail: () => {},
+		});
 	},
 	navigateToPage(name) {
 		router.push({
