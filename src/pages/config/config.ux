@@ -4,14 +4,16 @@
     <text class="time">{{ time }}</text>
     <text class="title">背诵范围</text>
 
-    <list class="list">
-      <list-item type="row" for="{{ rows }}" @click="onRow($item.id)">
-        <div class="{{ $item.rowCls }}">
-          <text class="{{ $item.nameCls }}">{{ $item.label }}</text>
-          <text class="{{ $item.markCls }}">{{ $item.mark }}</text>
-        </div>
-      </list-item>
-    </list>
+    <div class="listwrap">
+      <list class="list">
+        <list-item type="row" for="{{ rows }}" @click="onRow($item.id)">
+          <div class="{{ $item.rowCls }}">
+            <text class="{{ $item.nameCls }}">{{ $item.label }}</text>
+            <text class="{{ $item.markCls }}">{{ $item.mark }}</text>
+          </div>
+        </list-item>
+      </list>
+    </div>
 
     <!-- 列表还在构建时盖一层提示，避免用户以为手环卡死 -->
     <div class="loading" if="{{ loading }}">
@@ -27,12 +29,11 @@
 <style>
 .page {
   position: absolute;
+  left: 0px;
+  top: 0px;
   width: 100%;
   height: 100%;
   background-color: #000000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .cover {
@@ -63,10 +64,19 @@
   text-align: center;
 }
 
-.list {
-  margin-top: 102px;
-  flex: 1;
+/* list 必须自己有确定高度：外面用绝对定位 top/bottom 撑出高度，list 再用 100% 填满。
+   （官方模拟器对 list 的 flex:1 会报 widget list does not set height） */
+.listwrap {
+  position: absolute;
+  left: 0px;
+  top: 102px;
+  bottom: 62px;
   width: 336px;
+}
+
+.list {
+  width: 336px;
+  height: 100%;
 }
 
 .row {
@@ -132,7 +142,10 @@
 }
 
 .foot {
-  width: 100%;
+  position: absolute;
+  left: 0px;
+  bottom: 0px;
+  width: 336px;
   height: 62px;
   display: flex;
   flex-direction: column;
