@@ -15,12 +15,7 @@
       </list>
     </div>
 
-    <!-- 列表还在构建时盖一层提示，避免用户以为手环卡死 -->
-    <div class="loading" if="{{ loading }}">
-      <text class="loading-text">加载中...</text>
-    </div>
-
-    <div class="foot" if="{{ ready }}">
+    <div class="foot">
       <text class="foot-text">已选 {{ selCount }}/{{ total }} · 点册名整册切换</text>
     </div>
   </div>
@@ -159,25 +154,6 @@
   color: rgba(255, 255, 255, 0.45);
   text-align: center;
 }
-
-.loading {
-  position: absolute;
-  left: 0px;
-  top: 102px;
-  bottom: 0px;
-  width: 336px;
-  background-color: #000000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.loading-text {
-  font-size: 28px;
-  color: rgba(255, 255, 255, 0.6);
-  text-align: center;
-}
 </style>
 
 <script>
@@ -208,19 +184,27 @@ export default {
     rows: [],
     selCount: 0,
     total: 0,
-    /** 列表建好之前显示「加载中」，避免看起来像卡死 */
-    loading: true,
-    ready: false,
   },
 
   onInit() {
-    this.total = this.allTitles().length
+    const ALL_TITLES = this.allTitles()
+    this.total = ALL_TITLES.length
     this.sel = {}
     this.heads = {}
     this.loaded = false
-    this.loading = true
-    this.ready = false
     this.saveTimer = null
+    this.fallbackTimer = null
+    // 先按「全选」把行同步建出来：list 创建时就必须有 item，
+    // 否则官方模拟器会 getLayout: vectorDisplayListItem_ is empty、整页空白
+    for (let i = 0; i < ALL_TITLES.length; i++) this.sel[ALL_TITLES[i]] = 1
+    this.rebuild()
+    // 再异步读已保存的配置，读到就重新着色
+    this.load()
+    // storage 回调万一不来，也别让整页卡死（800ms 后允许正常保存退出）
+    this.fallbackTimer = setTimeout(() => {
+      this.fallbackTimer = null
+      this.loaded = true
+    }, 800)
     const updateTime = () => {
       const date = new Date()
       const hour = date.getHours().toString().padStart(2, "0")
@@ -229,12 +213,12 @@ export default {
     }
     updateTime()
     this.timer = setInterval(updateTime, 60000)
-    this.load()
   },
 
   onDestroy() {
     clearInterval(this.timer)
     if (this.saveTimer) clearTimeout(this.saveTimer)
+    if (this.fallbackTimer) clearTimeout(this.fallbackTimer)
     this.save()
   },
 
@@ -242,12 +226,23 @@ export default {
     storage.get({
       key: CFG_KEY,
       success: (data) => {
+        this.stopFallback()
         if (!data) this.applyAll(true)
         else if (data === NONE_MARK) this.applyAll(false)
         else this.applyList(data)
       },
-      fail: () => this.applyAll(true),
+      fail: () => {
+        this.stopFallback()
+        this.applyAll(true)
+      },
     })
+  },
+
+  stopFallback() {
+    if (this.fallbackTimer) {
+      clearTimeout(this.fallbackTimer)
+      this.fallbackTimer = null
+    }
   },
 
   applyAll(on) {
