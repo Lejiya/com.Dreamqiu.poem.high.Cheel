@@ -1,6 +1,8 @@
 <script>
 import { BOOKS, TITLES, ALL_TITLES, getPoem } from "./common/poem-data"
 import { pickQuestion } from "./common/quiz"
+import { CTX_QUESTIONS } from "./common/context-data"
+import { initSync, getBank, preload } from "./common/ctx-sync"
 
 /**
  * 应用级共享数据（全应用只打包这一份）
@@ -39,8 +41,24 @@ export default {
     return pickQuestion(titles, avoidKeys)
   },
 
+  /** 语境题库：手机导入的优先，没有就用内置题库 */
+  ctxQuestions() {
+    const external = getBank()
+    if (external && external.length) return external
+    return CTX_QUESTIONS
+  },
+
+  /** 题库现在是不是来自手机导入 */
+  ctxFromPhone() {
+    const external = getBank()
+    return !!(external && external.length)
+  },
+
   onCreate() {
     console.log("app created")
+    // 建立与手机 app 的 interconnect 连接（连上后可随时接收题库）
+    initSync()
+    preload()
   },
 
   onDestroy() {

@@ -1,6 +1,6 @@
 {
   "item": {
-    "id": "com.dreamqiu.poem.high.cheel",
+    "id": "com.cheel.poem.high",
     "restype": "quick_app",
     "name": "高中古诗词",
     "description": "高中古诗词 v3.0.0​\n1.增加“其他”篇目，包含课外必背古诗词：​\n山居秋暝、菩萨蛮·小山重叠金明灭、苏幕遮·燎沉香、菩萨蛮·书江西造口壁、青玉案·元夕、贺新郎·国脉微如缕、长亭送别·正宫·端正好、朝天子·咏喇叭、报任安书（节选）​\n2.在更多中新增“抽查”“篇目设置”，可以依据自己需要设置抽查篇目，抽查样式为上下句填空​\n设计参考@无源流沙​\n致谢​\n原作者 @Dreamqiu、二改 @JIFENG",
@@ -30,12 +30,12 @@
   "downloads": {
     "xmb11nfc": {
       "version": "3.0.0",
-      "file_name": "downloads/com.dreamqiu.poem.high.cheel.release.3.0.0.rpk",
+      "file_name": "downloads/com.cheel.poem.high.release.3.0.0.rpk",
       "versionCode": 22
     },
     "xmb11": {
       "version": "3.0.0",
-      "file_name": "downloads/com.dreamqiu.poem.high.cheel.release.3.0.0.rpk",
+      "file_name": "downloads/com.cheel.poem.high.release.3.0.0.rpk",
       "versionCode": 22
     }
   },

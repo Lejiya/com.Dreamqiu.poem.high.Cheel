@@ -1,8 +1,8 @@
 {
-  "package": "com.Dreamqiu.poem.high.Cheel",
+  "package": "com.cheel.poem.high",
   "name": "高中古诗词",
   "versionName": "3.0.0",
-  "versionCode": 15,
+  "versionCode": 22,
   "minPlatformVersion": 1000,
   "icon": "/common/logo.png",
   "deviceTypeList": [
@@ -14,6 +14,15 @@
     },
     {
       "name": "system.storage"
+    },
+    {
+      "name": "system.file"
+    },
+    {
+      "name": "system.interconnect"
+    },
+    {
+      "name": "system.prompt"
     }
   ],
   "config": {
@@ -43,6 +52,9 @@
       },
       "pages/quiz": {
         "component": "quiz"
+      },
+      "pages/context": {
+        "component": "context"
       },
       "pages/config": {
         "component": "config"

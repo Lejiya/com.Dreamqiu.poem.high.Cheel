@@ -20,7 +20,7 @@
       </div>
 
       <div class="sec last">
-        <image class="old" src="/common/icon/card-old.png" @click="toOld"></image>
+        <image class="old" src="/common/icon/oldinfo.png" @click="toOld"></image>
       </div>
     </scroll>
 
@@ -70,30 +70,30 @@
 
 /* 「开发者」上面这张整个是图片，直接放，不重绘 */
 .badge {
-  margin-top: 122px;
-  width: 304px;
-  height: 304px;
+  margin-top: 130px;
+  width: 320px;
+  height: 320px;
 }
 
 .dev {
-  margin-top: 28px;
-  font-size: 42px;
+  margin-top: 14px;
+  font-size: 38px;
   color: rgba(255, 255, 255, 0.55);
   text-align: center;
 }
 
 .name {
-  margin-top: 12px;
-  font-size: 34px;
+  margin-top: 6px;
+  font-size: 32px;
   color: #ffffff;
   text-align: center;
 }
 
-/* 「原版信息」按钮也是图片，点它进老的信息页 */
+/* 「原版信息」按钮也是图片（192x69 → 304x109），点它进老的信息页 */
 .old {
-  margin-top: 84px;
+  margin-top: 20px;
   width: 304px;
-  height: 147px;
+  height: 146px;
 }
 
 .last {

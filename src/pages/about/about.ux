@@ -4,13 +4,24 @@
     <text class="time">{{ time }}</text>
     <text class="title">更多</text>
 
-    <div class="menu">
-      <image class="card" src="/common/icon/card-quiz.png" @click="toQuiz"></image>
-      <image class="card" src="/common/icon/card-config.png" @click="toConfig"></image>
-      <image class="card" src="/common/icon/card-about.png" @click="toAbout"></image>
-    </div>
+    <scroll class="column box" scroll-y="true" bounces="true">
+      <div class="sec">
+        <image class="card" src="/common/icon/nav1-quiz.png" @click="toQuiz"></image>
+      </div>
+      <div class="sec">
+        <image class="card" src="/common/icon/nav2-context.png" @click="toContext"></image>
+      </div>
+      <div class="sec">
+        <image class="card" src="/common/icon/nav3-config.png" @click="toConfig"></image>
+      </div>
+      <div class="sec">
+        <image class="card" src="/common/icon/nav4-about.png" @click="toAbout"></image>
+      </div>
 
-    <text class="ver">高中古诗词 V3.0.0</text>
+      <div class="sec">
+        <text class="ver">高中古诗词 V3.0.0</text>
+      </div>
+    </scroll>
   </div>
 </template>
 
@@ -53,8 +64,19 @@
   text-align: center;
 }
 
-.menu {
+/* 菜单放进 scroll：屏幕高的机器一屏放得下，屏幕矮/方的机器可以滑动，不会溢出屏幕 */
+.box {
+  width: 336px;
+  flex: 1;
   margin-top: 100px;
+}
+
+.column {
+  flex-direction: column;
+}
+
+.sec {
+  width: 336px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -68,8 +90,8 @@
 }
 
 .ver {
-  position: absolute;
-  bottom: 10px;
+  margin-top: 18px;
+  margin-bottom: 20px;
   width: 300px;
   font-size: 18px;
   color: rgba(255, 255, 255, 0.28);
@@ -108,6 +130,11 @@ export default {
 
   toQuiz() {
     router.push({ uri: "/pages/quiz" })
+  },
+
+  /** 语境检测：给一个语境，填横线，点开看答案 */
+  toContext() {
+    router.push({ uri: "/pages/context" })
   },
 
   toConfig() {
